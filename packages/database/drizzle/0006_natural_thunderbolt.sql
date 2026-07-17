@@ -1,0 +1,3 @@
+ALTER TABLE "deletion_request" ADD COLUMN "public_id" varchar(68) DEFAULT ('drq_' || replace(gen_random_uuid()::text, '-', '')) NOT NULL;--> statement-breakpoint
+CREATE UNIQUE INDEX "deletion_request_public_id_uidx" ON "deletion_request" USING btree ("public_id");--> statement-breakpoint
+ALTER TABLE "deletion_request" ADD CONSTRAINT "deletion_request_public_id_check" CHECK ("deletion_request"."public_id" ~ '^drq_[A-Za-z0-9_-]{8,64}$');

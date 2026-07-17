@@ -1,0 +1,19 @@
+@layer base {
+  .ss-design-surface {
+    color: var(--ss-color-text-primary);
+    background:
+      radial-gradient(
+        circle at 75% 15%,
+        var(--ss-glow-violet),
+        transparent 34rem
+      ),
+      var(--ss-color-bg-atmosphere, var(--ss-color-bg-canvas));
+    font-family: var(--ss-font-ui);
+  }
+
+  .ss-design-surface
+    :where(button, input, select, a, [tabindex]):focus-visible {
+    outline: 0.125rem solid var(--ss-color-focus);
+    outline-offset: 0.1875rem;
+  }
+}

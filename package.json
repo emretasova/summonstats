@@ -1,0 +1,51 @@
+{
+  "name": "summonstats",
+  "version": "0.1.0",
+  "private": true,
+  "packageManager": "pnpm@11.13.0",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "dev": "turbo dev",
+    "dev:api": "pnpm --filter @summonstats/api dev",
+    "dev:riot-local": "pnpm --parallel --filter @summonstats/web --filter @summonstats/api --filter @summonstats/worker run dev:local",
+    "start": "pnpm --filter @summonstats/web start",
+    "start:api": "pnpm --filter @summonstats/api start",
+    "build": "turbo build",
+    "api:generate": "pnpm --filter @summonstats/api openapi:write && pnpm --filter @summonstats/api-client generate",
+    "api:generated:check": "pnpm --filter @summonstats/api openapi:check && pnpm --filter @summonstats/api-client generate:check",
+    "db:check": "pnpm --filter @summonstats/database db:check",
+    "db:generate": "pnpm --filter @summonstats/database db:generate",
+    "db:migrate": "pnpm --filter @summonstats/database db:migrate",
+    "docs:lint": "node tooling/check-docs.mjs",
+    "docs:links": "node tooling/check-doc-links.mjs",
+    "lint": "turbo lint",
+    "typecheck": "turbo typecheck",
+    "test": "turbo test",
+    "test:contract": "pnpm --filter @summonstats/contracts test && pnpm --filter @summonstats/api test:contract",
+    "test:api-client": "pnpm --filter @summonstats/api-client test",
+    "test:stats": "pnpm --filter @summonstats/analysis test && pnpm --filter @summonstats/otp-ranking test",
+    "test:ai": "pnpm --filter @summonstats/ai test",
+    "test:companion": "pnpm --filter @summonstats/companion-core test && pnpm --filter @summonstats/companion test",
+    "test:expansion": "pnpm --filter @summonstats/expansion test",
+    "test:database": "pnpm --filter @summonstats/database test",
+    "test:privacy": "pnpm --filter @summonstats/privacy test",
+    "test:redis": "pnpm --filter @summonstats/api test:redis",
+    "test:riot": "pnpm --filter @summonstats/riot-api-client test",
+    "test:ingestion": "pnpm --filter @summonstats/ingestion test",
+    "test:worker": "pnpm --filter @summonstats/worker test",
+    "test:browser": "pnpm --filter @summonstats/web test:browser",
+    "test:e2e": "pnpm --filter @summonstats/web test:e2e",
+    "test:a11y": "pnpm --filter @summonstats/web test:a11y",
+    "test:visual": "pnpm --filter @summonstats/web test:visual",
+    "test:visual:update": "pnpm --filter @summonstats/web test:visual:update",
+    "format:check": "prettier --check ."
+  },
+  "devDependencies": {
+    "prettier": "3.9.5",
+    "sharp": "0.34.5",
+    "turbo": "2.10.5",
+    "typescript": "6.0.3"
+  }
+}

@@ -1,0 +1,30 @@
+packages:
+  - apps/*
+  - packages/*
+
+allowBuilds:
+  esbuild: true
+  # Optional BullMQ/msgpackr native accelerator; retain the JavaScript fallback.
+  msgpackr-extract: false
+  sharp: true
+  unrs-resolver: true
+
+minimumReleaseAgeExclude:
+  - "@turbo/darwin-64@2.10.5"
+  - "@turbo/darwin-arm64@2.10.5"
+  - "@turbo/linux-64@2.10.5"
+  - "@turbo/linux-arm64@2.10.5"
+  - "@turbo/windows-64@2.10.5"
+  - "@turbo/windows-arm64@2.10.5"
+  - "@typescript-eslint/eslint-plugin@8.64.0"
+  - "@typescript-eslint/parser@8.64.0"
+  - "@typescript-eslint/project-service@8.64.0"
+  - "@typescript-eslint/scope-manager@8.64.0"
+  - "@typescript-eslint/tsconfig-utils@8.64.0"
+  - "@typescript-eslint/type-utils@8.64.0"
+  - "@typescript-eslint/types@8.64.0"
+  - "@typescript-eslint/typescript-estree@8.64.0"
+  - "@typescript-eslint/utils@8.64.0"
+  - "@typescript-eslint/visitor-keys@8.64.0"
+  - turbo@2.10.5
+  - typescript-eslint@8.64.0

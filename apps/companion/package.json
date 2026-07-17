@@ -1,0 +1,25 @@
+{
+  "name": "@summonstats/companion",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "vite build",
+    "lint": "eslint src --max-warnings 0",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@summonstats/companion-core": "workspace:*",
+    "@summonstats/ui": "workspace:*"
+  },
+  "devDependencies": {
+    "@summonstats/config": "workspace:*",
+    "eslint": "9.39.5",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.64.0",
+    "vite": "8.1.4",
+    "vitest": "4.1.10"
+  }
+}

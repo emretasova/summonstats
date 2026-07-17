@@ -1,0 +1,3 @@
+ALTER TABLE "dead_letter" ADD COLUMN "public_id" varchar(68) DEFAULT ('dlq_' || replace(gen_random_uuid()::text, '-', '')) NOT NULL;--> statement-breakpoint
+CREATE UNIQUE INDEX "dead_letter_public_id_uidx" ON "dead_letter" USING btree ("public_id");--> statement-breakpoint
+ALTER TABLE "dead_letter" ADD CONSTRAINT "dead_letter_public_id_check" CHECK ("dead_letter"."public_id" ~ '^dlq_[A-Za-z0-9_-]{8,64}$');

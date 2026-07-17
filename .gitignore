@@ -1,0 +1,25 @@
+# dependencies
+node_modules/
+.pnpm-store/
+
+# build output
+.next/
+dist/
+coverage/
+.turbo/
+
+# local environments and secrets
+.env
+.env.*
+!.env.example
+
+# tooling and operating system
+*.log
+.DS_Store
+Thumbs.db
+*.tsbuildinfo
+
+# local test artifacts
+playwright-report/
+test-results/
+.local-data/

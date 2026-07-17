@@ -1,0 +1,9 @@
+@layer themes {
+  [data-design="immersive-esports-v1"] {
+    --ss-color-bg-atmosphere: var(--ss-palette-violet-950);
+    --ss-color-bg-atmosphere-raised: var(--ss-palette-violet-900);
+    --ss-color-atmosphere-accent: var(--ss-palette-violet-800);
+    --ss-glow-violet: rgb(132 62 255 / 16%);
+    --ss-glow-mint: rgb(55 242 174 / 12%);
+  }
+}

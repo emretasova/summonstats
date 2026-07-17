@@ -1,0 +1,10 @@
+.next
+dist
+coverage
+packages/api-client/src/generated
+packages/api-client/openapi
+packages/database/drizzle
+node_modules
+pnpm-lock.yaml
+graphics
+AGENTS.md

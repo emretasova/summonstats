@@ -1,0 +1,34 @@
+@layer semantics {
+  :root {
+    --ss-color-bg-canvas: var(--ss-palette-ink-950);
+    --ss-color-bg-section: var(--ss-palette-ink-900);
+    --ss-color-bg-panel: var(--ss-palette-ink-800);
+    --ss-color-bg-raised: #202c37;
+    --ss-color-text-primary: var(--ss-palette-white);
+    --ss-color-text-secondary: var(--ss-palette-slate-300);
+    --ss-color-text-muted: var(--ss-palette-slate-500);
+    --ss-color-border-subtle: var(--ss-palette-line);
+    --ss-color-border-strong: #40515e;
+    --ss-color-action-primary: var(--ss-palette-mint-500);
+    --ss-color-action-primary-hover: #6af8c5;
+    --ss-color-action-text: var(--ss-palette-ink-1000);
+    --ss-color-focus: #78e2e8;
+    --ss-color-positive: var(--ss-palette-positive);
+    --ss-color-warning: var(--ss-palette-warning);
+    --ss-color-negative: var(--ss-palette-negative);
+    --ss-color-confidence-high: var(--ss-palette-positive);
+    --ss-color-confidence-medium: var(--ss-palette-warning);
+    --ss-color-confidence-low: var(--ss-palette-negative);
+    --ss-color-team-blue: #5c8dff;
+    --ss-color-team-red: #e05b64;
+    --ss-color-demo-text: #f8ddb0;
+    --ss-color-demo-bg: #241c0c;
+    --ss-color-demo-border: #4b3917;
+    --ss-button-primary-bg: var(--ss-color-action-primary);
+    --ss-button-primary-text: var(--ss-color-action-text);
+    --ss-panel-border: var(--ss-color-border-subtle);
+    --ss-header-height: 4.5rem;
+    --ss-table-row-height: 3rem;
+    --ss-hero-overlay-strength: 72%;
+  }
+}

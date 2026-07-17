@@ -1,0 +1,41 @@
+{
+  "name": "@summonstats/api",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "dev:local": "node --env-file-if-exists=.env.local --import tsx --watch src/server.ts",
+    "start": "tsx src/server.ts",
+    "build": "tsc --noEmit",
+    "lint": "eslint src --max-warnings 0",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:redis": "vitest run --config vitest.redis.config.mjs",
+    "test:contract": "vitest run src/app.contract.test.ts",
+    "openapi:write": "tsx src/write-openapi.ts",
+    "openapi:check": "tsx src/check-openapi.ts"
+  },
+  "dependencies": {
+    "@fastify/swagger": "9.8.1",
+    "@fastify/swagger-ui": "6.1.0",
+    "@summonstats/companion-core": "workspace:*",
+    "@summonstats/contracts": "workspace:*",
+    "@summonstats/database": "workspace:*",
+    "@summonstats/expansion": "workspace:*",
+    "@summonstats/privacy": "workspace:*",
+    "@summonstats/riot-api-client": "workspace:*",
+    "bullmq": "5.80.2",
+    "fastify": "5.10.0",
+    "ioredis": "5.10.1"
+  },
+  "devDependencies": {
+    "@summonstats/config": "workspace:*",
+    "@types/node": "26.1.1",
+    "eslint": "9.39.5",
+    "tsx": "4.23.1",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.64.0",
+    "vitest": "4.1.10"
+  }
+}

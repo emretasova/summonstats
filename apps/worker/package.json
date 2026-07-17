@@ -1,0 +1,38 @@
+{
+  "name": "@summonstats/worker",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "build": "tsc --noEmit",
+    "dev:local": "node --env-file-if-exists=.env.local --import tsx --watch src/main.ts",
+    "start": "node --import tsx src/main.ts",
+    "lint": "eslint src --max-warnings 0",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@summonstats/analysis": "workspace:*",
+    "@summonstats/ai": "workspace:*",
+    "@summonstats/contracts": "workspace:*",
+    "@summonstats/database": "workspace:*",
+    "@summonstats/ingestion": "workspace:*",
+    "@summonstats/privacy": "workspace:*",
+    "@summonstats/riot-api-client": "workspace:*",
+    "@summonstats/static-data": "workspace:*",
+    "bullmq": "5.80.2",
+    "ioredis": "5.10.1"
+  },
+  "devDependencies": {
+    "@summonstats/config": "workspace:*",
+    "@types/node": "26.1.1",
+    "eslint": "9.39.5",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.64.0",
+    "tsx": "4.21.0",
+    "vitest": "4.1.10"
+  }
+}

@@ -1,0 +1,2 @@
+ALTER TABLE "champion_mastery_snapshot" DROP CONSTRAINT "champion_mastery_values_check";--> statement-breakpoint
+ALTER TABLE "champion_mastery_snapshot" ADD CONSTRAINT "champion_mastery_values_check" CHECK ("champion_mastery_snapshot"."champion_id" > 0 and "champion_mastery_snapshot"."champion_level" >= 0 and "champion_mastery_snapshot"."champion_points" >= 0);

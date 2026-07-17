@@ -1,0 +1,97 @@
+@layer components {
+  .ss-brand-logo {
+    display: block;
+    width: auto;
+    max-width: 100%;
+    height: 2rem;
+    object-fit: contain;
+  }
+  .ss-game-asset {
+    display: block;
+    max-width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+  }
+  .ss-atmosphere {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    background: radial-gradient(
+      circle at 70% 30%,
+      var(--ss-glow-violet),
+      transparent 55%
+    );
+    pointer-events: none;
+  }
+  .ss-atmosphere::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      90deg,
+      var(--ss-color-bg-atmosphere) 0%,
+      color-mix(
+          in srgb,
+          var(--ss-color-bg-atmosphere) var(--ss-hero-overlay-strength),
+          transparent
+        )
+        48%,
+      transparent 100%
+    );
+  }
+  .ss-atmosphere--soft::after {
+    opacity: 0.55;
+  }
+  .ss-atmosphere--none::after {
+    display: none;
+  }
+  .ss-atmosphere__video,
+  .ss-atmosphere__poster {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: var(--ss-media-focal-point);
+  }
+  .ss-atmosphere__poster {
+    position: absolute;
+    inset: 0;
+  }
+  .ss-atmosphere__video {
+    display: none;
+  }
+  .ss-motion {
+    transition:
+      transform var(--ss-motion-slow),
+      opacity var(--ss-motion-slow);
+  }
+  .ss-motion--float {
+    animation: ss-float 7s ease-in-out infinite alternate;
+  }
+  @keyframes ss-float {
+    to {
+      transform: translateY(-0.5rem);
+    }
+  }
+  @media (min-width: 64.0625rem) and (prefers-reduced-motion: no-preference) {
+    .ss-atmosphere__video {
+      display: block;
+    }
+    .ss-atmosphere__video + .ss-atmosphere__poster {
+      display: none;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ss-motion,
+    .ss-motion--float {
+      animation: none;
+      transition: none;
+      transform: none;
+    }
+    .ss-atmosphere__video {
+      display: none;
+    }
+    .ss-atmosphere__poster {
+      display: block;
+    }
+  }
+}

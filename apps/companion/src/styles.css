@@ -1,0 +1,257 @@
+:root {
+  color: var(--ss-color-text-primary);
+  background: var(--ss-color-bg-canvas);
+  font-family: var(--ss-font-ui);
+  font-synthesis: none;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background:
+    radial-gradient(
+      circle at 15% 5%,
+      color-mix(in srgb, var(--ss-color-action-primary) 12%, transparent),
+      transparent 32rem
+    ),
+    var(--ss-color-bg-canvas);
+}
+
+button,
+select {
+  font: inherit;
+}
+
+.shell {
+  width: min(1120px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 40px 0 24px;
+}
+
+.masthead,
+.panel-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+h1,
+h2,
+p {
+  margin-top: 0;
+}
+
+h1 {
+  margin-bottom: 0;
+  font-size: clamp(2rem, 5vw, 4.5rem);
+  letter-spacing: -0.055em;
+}
+
+h2 {
+  margin-bottom: 0;
+  font-size: clamp(1.35rem, 3vw, 2rem);
+}
+
+.eyebrow {
+  margin-bottom: 8px;
+  color: var(--ss-color-action-primary);
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.locale-control {
+  display: grid;
+  gap: 6px;
+  color: var(--ss-color-text-secondary);
+  font-size: 0.78rem;
+}
+
+select,
+.condition {
+  border: 0.0625rem solid var(--ss-color-border-strong);
+  border-radius: var(--ss-radius-control);
+  color: var(--ss-color-text-primary);
+  background: var(--ss-color-bg-section);
+}
+
+select {
+  padding: 9px 34px 9px 12px;
+}
+
+.review-banner {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 10px 18px;
+  margin: 28px 0 18px;
+  padding: 16px 18px;
+  border: 0.0625rem solid var(--ss-color-warning);
+  border-radius: var(--ss-radius-panel);
+  color: var(--ss-color-demo-text);
+  background: var(--ss-color-demo-bg);
+}
+
+.review-banner span {
+  color: var(--ss-color-text-secondary);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 18px;
+}
+
+.panel {
+  min-width: 0;
+  padding: clamp(20px, 4vw, 34px);
+  border: 0.0625rem solid var(--ss-color-border-subtle);
+  border-radius: var(--ss-radius-panel);
+  background: color-mix(in srgb, var(--ss-color-bg-section) 90%, transparent);
+  box-shadow: var(--ss-shadow-raised);
+}
+
+.status-pill,
+.count {
+  flex: none;
+  padding: 7px 11px;
+  border: 0.0625rem solid var(--ss-color-border-strong);
+  border-radius: var(--ss-radius-control);
+  color: var(--ss-color-action-primary);
+  font-size: 0.76rem;
+  font-weight: 800;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin: 28px 0;
+}
+
+.stats div {
+  padding: 16px;
+  border-radius: 16px;
+  background: var(--ss-color-bg-panel);
+}
+
+.stats dt {
+  color: var(--ss-color-text-muted);
+  font-size: 0.78rem;
+}
+
+.stats dd {
+  margin: 5px 0 0;
+  font-size: 1.15rem;
+  font-weight: 800;
+}
+
+fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+legend {
+  margin-bottom: 12px;
+  color: var(--ss-color-text-secondary);
+  font-size: 0.84rem;
+  font-weight: 700;
+}
+
+.condition-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.condition {
+  padding: 9px 13px;
+  cursor: pointer;
+}
+
+.condition:hover,
+.condition:focus-visible,
+.condition.active {
+  border-color: var(--ss-color-action-primary);
+  color: var(--ss-color-action-text);
+  background: var(--ss-color-action-primary);
+  outline: none;
+}
+
+.option-list {
+  display: grid;
+  gap: 12px;
+  margin: 28px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.option {
+  padding: 17px 18px;
+  border-left: 0.25rem solid var(--ss-color-text-muted);
+  border-radius: var(--ss-radius-panel);
+  background: var(--ss-color-bg-panel);
+}
+
+.option-tempo {
+  border-left-color: var(--ss-color-warning);
+}
+
+.option-aggressive {
+  border-left-color: var(--ss-color-negative);
+}
+
+.option p {
+  margin: 6px 0 0;
+  color: var(--ss-color-text-muted);
+  font-size: 0.86rem;
+}
+
+.empty-copy,
+footer {
+  color: var(--ss-color-text-muted);
+}
+
+:focus-visible {
+  outline: 0.125rem solid var(--ss-color-focus);
+  outline-offset: 0.1875rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+footer {
+  padding: 20px 4px 0;
+  font-size: 0.78rem;
+}
+
+@media (max-width: 760px) {
+  .shell {
+    width: min(100% - 20px, 560px);
+    padding-top: 24px;
+  }
+
+  .masthead,
+  .panel-heading,
+  .review-banner {
+    display: grid;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}

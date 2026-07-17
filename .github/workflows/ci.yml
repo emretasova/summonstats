@@ -1,0 +1,62 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: Validate workspace
+    runs-on: windows-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v6
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@v6
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: pnpm
+          cache-dependency-path: pnpm-lock.yaml
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Validate documentation
+        run: |
+          pnpm docs:lint
+          pnpm docs:links
+
+      - name: Validate source
+        run: |
+          pnpm format:check
+          pnpm lint
+          pnpm typecheck
+          pnpm api:generated:check
+          pnpm db:check
+          pnpm test:contract
+          pnpm test:api-client
+          pnpm test:database
+          pnpm test:riot
+          pnpm test:worker
+          pnpm test
+          pnpm build
+
+      - name: Install Chromium
+        run: pnpm --filter @summonstats/web exec playwright install chromium
+
+      - name: Validate browser flows
+        run: pnpm test:browser

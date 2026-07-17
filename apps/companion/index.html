@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en" data-design="immersive-esports-v1" data-ui-mode="demo">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; connect-src 'none'; img-src 'none'; style-src 'self'; script-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex,nofollow" />
+    <title>SummonStats Companion Review</title>
+  </head>
+  <body>
+    <main class="shell">
+      <header class="masthead">
+        <div>
+          <p class="eyebrow">SummonStats Companion</p>
+          <h1 id="title">Review fixture</h1>
+        </div>
+        <label class="locale-control">
+          <span id="locale-label">Language</span>
+          <select id="locale">
+            <option value="en">English</option>
+            <option value="tr">Türkçe</option>
+          </select>
+        </label>
+      </header>
+
+      <section class="review-banner" role="status" aria-live="polite">
+        <strong id="review-title">Riot review fixture</strong>
+        <span id="review-copy"></span>
+      </section>
+
+      <section class="grid">
+        <article class="panel state-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow" id="state-eyebrow">Approved self state</p>
+              <h2 id="state-title">Local snapshot</h2>
+            </div>
+            <span class="status-pill" id="status-pill">Fixture only</span>
+          </div>
+          <dl class="stats">
+            <div>
+              <dt id="health-label">Own health</dt>
+              <dd id="health"></dd>
+            </div>
+            <div>
+              <dt id="gold-label">Own gold</dt>
+              <dd id="gold"></dd>
+            </div>
+            <div>
+              <dt id="level-label">Level</dt>
+              <dd id="level"></dd>
+            </div>
+            <div>
+              <dt id="time-label">Game time</dt>
+              <dd id="time"></dd>
+            </div>
+          </dl>
+          <fieldset>
+            <legend id="conditions-legend">Self/team conditions</legend>
+            <div class="condition-row" id="conditions"></div>
+          </fieldset>
+        </article>
+
+        <article class="panel options-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow" id="options-eyebrow">Player keeps control</p>
+              <h2 id="options-title">Available alternatives</h2>
+            </div>
+            <span class="count" id="option-count">0/3</span>
+          </div>
+          <ol id="options" class="option-list"></ol>
+          <p id="empty-options" class="empty-copy"></p>
+        </article>
+      </section>
+
+      <footer>
+        <p id="footer-copy"></p>
+      </footer>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
